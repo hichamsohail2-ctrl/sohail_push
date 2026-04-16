@@ -1,0 +1,46 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohail <sohail@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/28 22:00:59 by sohail            #+#    #+#             */
+/*   Updated: 2026/04/12 13:05:07 by sohail           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+#include <stdio.h>
+
+char	*ft_strcat(char *dest, char *src)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (dest[i] != '\0')
+	{
+		i++;
+	}
+	while (src[j] != '\0')
+	{
+		dest[i] = src[j];
+		j++;
+		i++;
+	}
+	dest[i] = '\0';
+	return (dest);
+}
+
+int main()
+{
+    // كنحددو مساحة كبيرة (مثلا 50 بلاصة) باش نقدرو نزيدو فيها الحروف
+    char dest[50] = "sohail";
+    char *src = "hicham";
+
+    ft_strcat(dest, src);
+    printf("%s\n", dest); // غاتطبع ليك sohailhicham
+    return (0);
+}

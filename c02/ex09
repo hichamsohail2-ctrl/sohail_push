@@ -1,0 +1,69 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ex09                                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohail <sohail@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/28 22:00:59 by sohail            #+#    #+#             */
+/*   Updated: 2026/04/10 13:37:39 by sohail           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+#include <stdio.h>
+
+
+int	ft_numeric(char c)
+{
+	return
+	((c >= 'a' && c <= 'z') ||
+		(c >= 'A' && c<= 'Z') ||
+		(c >= '0' && c <= '9')
+	);
+}
+int	ft_lowercase(char c)
+{
+	return (c >= 'a' && c <= 'z');
+}
+int	ft_uppercase(char c)
+{
+	return (c >= 'A' && c <= 'Z');
+}
+char	* ft_strcapitalizes(char *str)
+{
+	int	i;
+	int	flag;
+
+	i = 0;
+	flag = 1;
+	while (str[i] != '\0')
+	{
+		if (ft_numeric(str[i]))
+		{
+			if (ft_lowercase(str[i]) && flag == 1)
+			{
+				str[i] -= 32;
+			}
+			else if (ft_uppercase(str[i]) && flag != 1)
+			{
+				str[i] += 32;
+			}
+			flag = 0;
+		}
+		else
+		{
+			flag = 1;
+		}
+		i++;
+	}
+	return (str);
+}
+
+int	main(void)
+{
+	char c[] = "sohail, HichAM, moRO";
+	ft_strcapitalizes(c);
+	printf("%s", c);
+	return (0);
+}
